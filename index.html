@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Multiplica y Gana</title>
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  color:white;
+}
+
+h1{
+  font-size:40px;
+}
+
+#pregunta{
+  font-size:50px;
+  margin:20px;
+}
+
+button{
+  font-size:25px;
+  padding:15px;
+  margin:10px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#puntos{
+  font-size:25px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Multiplica y Gana ⭐</h1>
+
+<div id="pregunta"></div>
+
+<div id="opciones"></div>
+
+<p id="mensaje"></p>
+<p id="puntos">⭐ Puntos: 0</p>
+
+<script>
+let num1, num2, respuestaCorrecta;
+let puntos = 0;
+let preguntas = 0;
+
+function nuevaPregunta(){
+  num1 = Math.floor(Math.random()*9)+1;
+  num2 = Math.floor(Math.random()*9)+1;
+  respuestaCorrecta = num1*num2;
+
+  document.getElementById("pregunta").innerText =
+  num1 + " × " + num2;
+
+  crearOpciones();
+}
+
+function crearOpciones(){
+  let opciones = [respuestaCorrecta];
+
+  while(opciones.length<3){
+    let falsa = Math.floor(Math.random()*81)+1;
+    if(!opciones.includes(falsa)) opciones.push(falsa);
+  }
+
+  opciones.sort(()=>Math.random()-0.5);
+
+  let html="";
+  opciones.forEach(op=>{
+    html += `<button onclick="verificar(${op})">${op}</button>`;
+  });
+
+  document.getElementById("opciones").innerHTML=html;
+}
+
+function verificar(respuesta){
+  preguntas++;
+
+  if(respuesta==respuestaCorrecta){
+    puntos++;
+    document.getElementById("mensaje").innerText="🎉 ¡Correcto!";
+  }else{
+    document.getElementById("mensaje").innerText="❌ Intenta otra vez";
+  }
+
+  document.getElementById("puntos").innerText =
+  "⭐ Puntos: "+puntos;
+
+  if(preguntas<5){
+    setTimeout(nuevaPregunta,1000);
+  }else{
+    document.getElementById("pregunta").innerText =
+    "🏆 Juego terminado";
+    document.getElementById("opciones").innerHTML="";
+  }
+}
+
+nuevaPregunta();
+</script>
+
+</body>
+</html>
